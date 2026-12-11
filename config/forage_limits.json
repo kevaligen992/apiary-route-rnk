@@ -1,0 +1,20 @@
+{
+  "safety_thresholds": {
+    "spray_warn_ppm": 0.08,
+    "spray_block_ppm": 0.35,
+    "frost_cutoff_c": 4.0,
+    "frost_hard_floor_c": -3.5,
+    "shard_quarantine_ratio": 0.60,
+    "shard_quarantine_damping": 0.25,
+    "rare_altitude_m": 2400.0,
+    "rare_preservation_floor": 0.35
+  },
+  "ranker_defaults": {
+    "rule_epoch": "2026-spring-v1",
+    "learning_rate": 0.045,
+    "l2_reg": 0.012,
+    "max_grad_norm": 2.5,
+    "initial_weights": [0.42, 0.24, 0.18, -0.31, -0.16, 0.14],
+    "initial_bias": 0.05
+  }
+}

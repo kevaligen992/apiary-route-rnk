@@ -1,0 +1,67 @@
+{
+  "windows": [
+    {
+      "flora_code": "rapeseed_south",
+      "species_name": "南方油菜花",
+      "region_code": "yunnan_luoping",
+      "bloom_start_day": 45,
+      "bloom_end_day": 105,
+      "peak_nectar_kg": 42.0,
+      "is_rare_monofloral": false
+    },
+    {
+      "flora_code": "acacia_north",
+      "species_name": "刺槐洋槐",
+      "region_code": "shaanxi_yanan",
+      "bloom_start_day": 115,
+      "bloom_end_day": 148,
+      "peak_nectar_kg": 55.0,
+      "is_rare_monofloral": false
+    },
+    {
+      "flora_code": "jujube_plain",
+      "species_name": "平原枣花",
+      "region_code": "hebei_cangzhou",
+      "bloom_start_day": 145,
+      "bloom_end_day": 176,
+      "peak_nectar_kg": 48.0,
+      "is_rare_monofloral": false
+    },
+    {
+      "flora_code": "linden_forest",
+      "species_name": "东北椴树",
+      "region_code": "heilongjiang_raohe",
+      "bloom_start_day": 175,
+      "bloom_end_day": 212,
+      "peak_nectar_kg": 64.0,
+      "is_rare_monofloral": true
+    },
+    {
+      "flora_code": "vitex_hill",
+      "species_name": "山地荆条",
+      "region_code": "shanxi_taihang",
+      "bloom_start_day": 165,
+      "bloom_end_day": 225,
+      "peak_nectar_kg": 51.0,
+      "is_rare_monofloral": false
+    },
+    {
+      "flora_code": "alpine_rhododendron",
+      "species_name": "高海拔杜鹃雪蜜源",
+      "region_code": "qinghai_qilian",
+      "bloom_start_day": 160,
+      "bloom_end_day": 230,
+      "peak_nectar_kg": 29.0,
+      "is_rare_monofloral": true
+    },
+    {
+      "flora_code": "buckwheat_plateau",
+      "species_name": "高原荞麦",
+      "region_code": "inner_mongolia_chifeng",
+      "bloom_start_day": 205,
+      "bloom_end_day": 262,
+      "peak_nectar_kg": 37.0,
+      "is_rare_monofloral": true
+    }
+  ]
+}

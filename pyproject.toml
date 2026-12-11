@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "apiary-route-rnk"
+version = "1.0.0"
+description = "蜂场蜜源花期转场放蜂点位路线优选微批梯度累积与重排等价服务"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+apiary-route-rnk = "apiary_route_rnk.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
