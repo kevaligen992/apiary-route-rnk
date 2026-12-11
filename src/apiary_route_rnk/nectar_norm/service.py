@@ -79,6 +79,10 @@ class NectarNormalizer:
     def get_profile(self, rule_epoch: str) -> NormProfile | None:
         return self._profiles.get(rule_epoch)
 
+    def clear_profile(self, rule_epoch: str) -> None:
+        """移除指定代次的归一化档案，使后续批次重新从存活数据拟合。"""
+        self._profiles.pop(rule_epoch, None)
+
     def default_profile(self, rule_epoch: str) -> NormProfile:
         return NormProfile(rule_epoch, (38.0, 1450.0, 165.0, 320.0, 28.0, 1100.0), (15.0, 380.0, 42.0, 180.0, 14.0, 750.0), (), 0)
 

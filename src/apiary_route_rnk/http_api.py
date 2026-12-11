@@ -8,7 +8,7 @@ import json
 from typing import Any
 from urllib.parse import urlparse
 
-from .apiary_state import IdempotencyConflictError, ShardNotFoundError, StateConflictError
+from .apiary_state import IdempotencyConflictError, RetractedBatchError, ShardNotFoundError, StateConflictError
 from .bloom_ingest import RouteCandidate
 from .pipeline import ApiaryRankingPipeline
 from .route_ranker import EpochMismatchError, RankerRuleConfig

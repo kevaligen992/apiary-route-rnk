@@ -63,9 +63,10 @@
   请求体字段：`batch_id`, `rule_epoch`, `micro_batch_size`（可选）, `expected_version`（可选）, `candidates`（列表）。
   响应体字段：`batch_id`, `rule_epoch`, `checkpoint_version`, `idempotent_replay`, `active_count`, `masked_count`, `weights`, `bias`, `ranked_routes`, `parity_summary`。
 * `GET /apiary/state` -> `200 OK`：返回当前检查点、所有规则代次、活跃/已撤回分片数与最近回执。
-* `POST /apiary/shards/retract` -> `200 OK`（未知分片返回 `404`）
+* `POST /apiary/shards/retract` -> `200 OK`（未知或已撤回分片返回 `404`；重发已失去依据的批次返回 `409`）
   请求体字段：`shard_id`, `reason`（可选）。
-  响应体字段：`shard_id`, `retracted_batches`, `new_checkpoint_version`, `weights`, `bias`。
+  响应体字段：`shard_id`, `rule_epoch`, `retracted_batches`, `remaining_active_shards`, `new_checkpoint_version`, `weights`, `bias`, `step_count`, `replayed_batches`, `invalidated_checkpoint_versions`。
+  撤回后系统按存活原始负载确定性重放，幸存批次返回按恢复权重重算的榜单；完全失去依据的批次回执标记 `STALE`，重发时 `POST /apiary/routes/rank` 返回 `409 Conflict`。
 * `POST /apiary/rules` -> `201 Created`
   请求体字段：`rule_epoch`, `description`, `learning_rate`, `l2_reg`, `max_grad_norm`, `initial_weights`（可选）, `initial_bias`（可选）。
 

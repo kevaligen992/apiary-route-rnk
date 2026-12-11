@@ -13,6 +13,10 @@ class IdempotencyConflictError(ValueError):
     """同一 batch_id 携带不同负载摘要重复提交时抛出的冲突异常。"""
 
 
+class RetractedBatchError(IdempotencyConflictError):
+    """重发已随分片撤回、已失去数据依据的批次时抛出的冲突异常。"""
+
+
 class ShardNotFoundError(KeyError):
     """尝试撤回不存在或已撤回的片区分片时抛出的异常。"""
 
@@ -49,6 +53,12 @@ class BatchReceipt:
     status: str
     created_at: str
     idempotent_replay: bool = False
+    commit_seq: int = 0
+
+    @property
+    def is_valid(self) -> bool:
+        """回执对应的路线榜是否仍有数据依据（未被分片撤回）。"""
+        return self.status == "COMMITTED"
 
     def to_dict(self) -> dict[str, object]:
         data = asdict(self)
@@ -70,6 +80,7 @@ class CheckpointSnapshot:
     shard_manifest: tuple[str, ...]
     note: str
     created_at: str
+    valid: bool = True
 
     def to_dict(self) -> dict[str, object]:
         data = asdict(self)
@@ -88,6 +99,8 @@ class RetractionResult:
     retracted_batches: tuple[str, ...]
     remaining_active_shards: tuple[str, ...]
     new_checkpoint: CheckpointSnapshot
+    replayed_batches: tuple[str, ...] = ()
+    invalidated_checkpoint_versions: tuple[int, ...] = ()
 
     def to_dict(self) -> dict[str, object]:
         ck = self.new_checkpoint
@@ -100,4 +113,6 @@ class RetractionResult:
             "weights": list(ck.weights),
             "bias": ck.bias,
             "step_count": ck.step_count,
+            "replayed_batches": list(self.replayed_batches),
+            "invalidated_checkpoint_versions": list(self.invalidated_checkpoint_versions),
         }
